@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142b62">
+<title>اتاق سرگروه‌ها | کلاس چهارم ۱</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--navy:#142b62;--blue:#315fe8;--sky:#6ca7ff;--pale:#edf3ff;--ink:#17233f;--muted:#7886a4;--line:#e5ebf5;--white:#fff;--green:#169b69;--red:#d94c5c;--shadow:0 18px 55px rgba(28,57,116,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Vazirmatn',Tahoma,Arial,sans-serif;color:var(--ink);background:linear-gradient(145deg,#f7f9ff 0%,#eef4ff 55%,#f8fbff 100%);min-height:100vh}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:25px;position:relative;overflow:hidden}
+.login-screen:before,.login-screen:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+.login-screen:before{width:360px;height:360px;background:radial-gradient(circle,#c8dcff 0%,rgba(200,220,255,0) 70%);top:-120px;right:-90px}
+.login-screen:after{width:420px;height:420px;background:radial-gradient(circle,#d8e6ff 0%,rgba(216,230,255,0) 70%);bottom:-180px;left:-130px}
+.login-card{position:relative;z-index:1;width:min(100%,440px);background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.9);border-radius:30px;padding:34px;box-shadow:0 24px 80px rgba(36,72,145,.16);text-align:center}
+.logo{width:76px;height:76px;border-radius:25px;margin:0 auto 17px;display:grid;place-items:center;color:white;font-size:34px;background:linear-gradient(145deg,#244ac6,#65a9ff);box-shadow:0 12px 25px rgba(49,95,232,.25)}
+.login-card h1{font-size:24px;color:var(--navy);margin:0 0 5px;font-weight:800}
+.subtitle{font-size:13px;color:var(--muted);margin:0 0 25px}
+.field{text-align:right;margin:13px 0}
+.field label{display:block;font-size:13px;font-weight:700;margin:0 0 7px;color:#405174}
+.field input,.field select,.field textarea{width:100%;border:1px solid #dfe6f2;border-radius:13px;padding:13px 14px;background:#fbfcff;outline:none;color:var(--ink);transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#7da7ff;box-shadow:0 0 0 4px #eaf1ff}
+.primary{background:linear-gradient(110deg,#244ac6,#4d85f5);color:white;border-radius:13px;padding:13px 18px;font-weight:700;box-shadow:0 8px 18px rgba(49,95,232,.2);transition:.2s}
+.primary:hover{transform:translateY(-1px);filter:brightness(1.04)}
+.login-actions{display:grid;gap:10px;margin-top:21px}
+.teacher-link{background:#f0f4ff;color:#3155b5;border-radius:12px;padding:11px;font-size:13px;font-weight:700}
+.login-foot{font-size:11px;color:#a0abc0;margin-top:22px}
+.app{max-width:1040px;margin:0 auto;padding:0 20px 40px}
+.hero{margin:20px 0 22px;border-radius:26px;padding:24px 28px;color:#fff;background:linear-gradient(115deg,#142b62 0%,#244bb5 58%,#5798f4 100%);box-shadow:0 16px 38px rgba(27,63,145,.2);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:240px;height:240px;border:1px solid rgba(255,255,255,.12);border-radius:50%;left:-55px;top:-115px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.hero-content{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand-icon{width:55px;height:55px;border-radius:18px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:27px;border:1px solid rgba(255,255,255,.18)}
+.brand h1{font-size:22px;margin:0;font-weight:800}.brand p{margin:3px 0 0;color:#dce8ff;font-size:12px}
+.logout{background:rgba(255,255,255,.15);color:white;border:1px solid rgba(255,255,255,.23);padding:9px 15px;border-radius:11px;font-size:12px;font-weight:700}
+.welcome{background:white;border:1px solid var(--line);border-radius:19px;padding:17px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 7px 24px rgba(34,62,120,.05);margin-bottom:17px}
+.welcome h2{font-size:17px;margin:0;color:var(--navy)}.welcome p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.pill{background:#edf3ff;color:#3158c6;border-radius:30px;padding:6px 12px;font-size:12px;font-weight:700;white-space:nowrap}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:21px;margin-bottom:16px;box-shadow:0 7px 24px rgba(34,62,120,.045)}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.card h3{font-size:16px;color:var(--navy);margin:0;font-weight:800}
+.section-icon{width:34px;height:34px;border-radius:11px;background:#edf3ff;color:#315fe8;display:inline-grid;place-items:center;margin-left:8px}
+textarea{min-height:115px;resize:vertical}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.full{grid-column:1/-1}
+.muted{font-size:11px;color:var(--muted)}
+.report{border:1px solid var(--line);border-radius:16px;padding:15px;margin-top:12px;background:#fcfdff}
+.report-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.report-title{font-weight:800;color:#243967;font-size:14px}
+.report-meta{font-size:11px;color:var(--muted);margin-top:4px}
+.report-body{white-space:pre-wrap;font-size:13px;line-height:2;margin:10px 0;color:#384763}
+.report img{width:min(100%,380px);max-height:280px;object-fit:contain;border-radius:13px;background:#f1f5fb;display:block;margin:8px 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{border-radius:10px;padding:7px 12px;font-size:11px;font-weight:700}
+.edit{background:#edf3ff;color:#3158c6}.delete{background:#fff0f1;color:#c43e50}
+.empty{text-align:center;padding:28px 12px;color:#98a4ba;font-size:13px}
+footer{text-align:center;color:#9aa6bb;font-size:11px;padding:10px}
+@media(max-width:600px){.login-card{padding:27px 21px;border-radius:25px}.login-card h1{font-size:21px}.hero{padding:19px 17px}.brand h1{font-size:18px}.brand-icon{width:47px;height:47px}.app{padding:0 13px 30px}.card{padding:17px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.welcome{padding:14px}.welcome h2{font-size:15px}}
+</style>
+</head>
+<body>
+<section id="loginScreen" class="login-screen">
+  <div class="login-card">
+    <div class="logo">📚</div>
+    <h1>اتاق سرگروه‌ها</h1>
+    <p class="subtitle">سامانه گزارش‌دهی کلاس چهارم ۱</p>
+    <div class="field"><label for="first">نام</label><input id="first" autocomplete="given-name" placeholder="نام خود را وارد کنید"></div>
+    <div class="field"><label for="last">نام خانوادگی</label><input id="last" autocomplete="family-name" placeholder="نام خانوادگی خود را وارد کنید"></div>
+    <div class="field"><label for="group">شماره گروه</label><select id="group"><option value="">شماره گروه را انتخاب کنید</option><option value="۱">گروه ۱</option><option value="۲">گروه ۲</option><option value="۳">گروه ۳</option><option value="۴">گروه ۴</option><option value="۵">گروه ۵</option><option value="۶">گروه ۶</option><option value="۷">گروه ۷</option><option value="۸">گروه ۸</option></select></div>
+    <div class="login-actions">
+      <button class="primary" onclick="loginLeader()">ورود به اتاق گروه</button>
+      <button class="teacher-link" onclick="teacherLogin()">ورود معلم</button>
+    </div>
+    <div class="login-foot">کلاس چهارم ۱ · ویژه سرگروه‌ها و معلم</div>
+  </div>
+</section>
+
+<section id="appScreen" class="app hidden">
+  <header class="hero"><div class="hero-content">
+    <div class="brand"><div class="brand-icon">📚</div><div><h1>اتاق سرگروه‌ها</h1><p>کلاس چهارم ۱ · فضای ثبت و پیگیری گزارش‌ها</p></div></div>
+    <button class="logout" onclick="logout()">خروج از حساب</button>
+  </div></header>
+  <div class="welcome"><div><h2 id="welcomeTitle">پنل گروه</h2><p id="welcomeText">گزارش‌های گروه خود را ثبت و پیگیری کنید.</p></div><span class="pill" id="rolePill">سرگروه</span></div>
+
+  <section id="newReport" class="card">
+    <div class="card-head"><h3><span class="section-icon">✍️</span>ثبت گزارش جدید</h3></div>
+    <div class="field"><label for="title">عنوان گزارش</label><input id="title" placeholder="مثلاً گزارش فعالیت امروز"></div>
+    <div class="field"><label for="body">متن گزارش</label><textarea id="body" placeholder="وضعیت تکالیف، کاربرگ‌ها، حضور اعضا و توضیحات را بنویسید..."></textarea></div>
+    <div class="field"><label for="photo">پیوست عکس (اختیاری)</label><input id="photo" type="file" accept="image/*"></div>
+    <div class="muted">حداکثر حجم عکس: ۳ مگابایت</div>
+    <button id="saveBtn" class="primary" style="margin-top:15px;width:100%" onclick="saveReport()">ثبت گزارش</button>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h3><span class="section-icon">📋</span><span id="listTitle">گزارش‌های گروه من</span></h3><span class="pill" id="count">۰ گزارش</span></div>
+    <div id="reports"></div>
+  </section>
+  <footer>اتاق سرگروه‌ها</footer>
+</section>
+
+<script>
+const DB_NAME='otagh-sargoroh-reports-v2';
+let db=null, dbReady=null, current=null, editingId=null;
+function initDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('reports'))d.createObjectStore('reports',{keyPath:'id',autoIncrement:true})};req.onsuccess=()=>{db=req.result;resolve(db)};req.onerror=()=>reject(req.error)})}
+dbReady=initDB();
+async function store(mode,action){await dbReady;return new Promise((resolve,reject)=>{const tx=db.transaction('reports',mode),s=tx.objectStore('reports');let req;if(action.type==='all')req=s.getAll();if(action.type==='put')req=s.put(action.item);if(action.type==='delete')req=s.delete(action.id);let result; if(req){req.onsuccess=()=>{result=req.result};req.onerror=()=>reject(req.error)}tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('Transaction aborted'))})}
+async function getAll(){const rows=await store('readonly',{type:'all'});return rows.sort((a,b)=>b.created-a.created)}
+function loginLeader(){const first=document.getElementById('first').value.trim(),last=document.getElementById('last').value.trim(),group=document.getElementById('group').value;if(!first||!last||!group){alert('نام، نام خانوادگی و شماره گروه را کامل کنید.');return}current={first,last,group,teacher:false};showApp()}
+function teacherLogin(){current={teacher:true};showApp()}
+async function showApp(){try{await dbReady}catch(e){alert('ذخیره‌سازی در این مرورگر در دسترس نیست.');return}
+document.getElementById('loginScreen').classList.add('hidden');document.getElementById('appScreen').classList.remove('hidden');
+const teacher=!!current.teacher;document.getElementById('newReport').classList.toggle('hidden',teacher);
+document.getElementById('welcomeTitle').textContent=teacher?'پنل مدیریت معلم':'سلام '+current.first+' '+current.last+' 👋';
+document.getElementById('welcomeText').textContent=teacher?'گزارش‌های ثبت‌شده گروه‌ها را مشاهده کنید.':'به اتاق گروه '+current.group+' خوش آمدید.';
+document.getElementById('rolePill').textContent=teacher?'معلم':'گروه '+current.group;
+document.getElementById('listTitle').textContent=teacher?'همه گزارش‌های کلاس':'گزارش‌های گروه من';
+resetForm();await render()}
+function logout(){current=null;document.getElementById('appScreen').classList.add('hidden');document.getElementById('loginScreen').classList.remove('hidden');resetForm()}
+function resetForm(){editingId=null;document.getElementById('title').value='';document.getElementById('body').value='';document.getElementById('photo').value='';document.getElementById('saveBtn').textContent='ثبت گزارش'}
+function readFile(file){return new Promise((resolve,reject)=>{if(!file){resolve(null);return}const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(file)})}
+async function saveReport(){const title=document.getElementById('title').value.trim(),body=document.getElementById('body').value.trim(),file=document.getElementById('photo').files[0];if(!title||!body){alert('عنوان و متن گزارش را وارد کنید.');return}if(file&&file.size>3*1024*1024){alert('حجم عکس باید کمتر از ۳ مگابایت باشد.');return}
+try{await dbReady;let previous=null;if(editingId)previous=(await getAll()).find(x=>x.id===editingId);const photo=file?await readFile(file):(previous?.photo||null);const item={...(previous||{}),id:editingId||undefined,title,body,photo,first:current.first,last:current.last,group:current.group,created:previous?.created||Date.now(),updated:Date.now()};await store('readwrite',{type:'put',item});resetForm();await render();alert('گزارش با موفقیت ثبت شد.')}catch(e){alert('ذخیره گزارش انجام نشد. فضای ذخیره‌سازی مرورگر را بررسی کنید.');console.error(e)}}
+async function editReport(id){const item=(await getAll()).find(x=>x.id===id);if(!item)return;editingId=id;document.getElementById('title').value=item.title;document.getElementById('body').value=item.body;document.getElementById('saveBtn').textContent='ذخیره تغییرات';document.getElementById('newReport').scrollIntoView({behavior:'smooth'})}
+async function deleteReport(id){if(!confirm('این گزارش حذف شود؟'))return;await store('readwrite',{type:'delete',id});await render()}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(t){return new Date(t).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'})}
+function cardHTML(r,owner){return `<article class="report"><div class="report-top"><div><div class="report-title">${esc(r.title)}</div><div class="report-meta">${esc(r.first)} ${esc(r.last)} · ${fmt(r.created)}</div></div><span class="pill">گروه ${esc(r.group)}</span></div><div class="report-body">${esc(r.body)}</div>${r.photo?`<img src="${r.photo}" alt="عکس پیوست گزارش">`:''}${owner?`<div class="actions"><button class="edit" onclick="editReport(${r.id})">ویرایش گزارش</button><button class="delete" onclick="deleteReport(${r.id})">حذف گزارش</button></div>`:''}</article>`}
+async function render(){const all=await getAll();const rows=current.teacher?all:all.filter(r=>r.group===current.group&&r.first===current.first&&r.last===current.last);document.getElementById('count').textContent=rows.length+' گزارش';document.getElementById('reports').innerHTML=rows.length?rows.map(r=>cardHTML(r,!current.teacher)).join(''):'<div class="empty">هنوز گزارشی ثبت نشده است.</div>'}
+</script>
+</body>
+</html>
